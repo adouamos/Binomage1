@@ -1,12 +1,13 @@
-// Lecture d'une liste de parrains collée depuis Excel / un CSV : séparateur et colonnes détectés automatiquement.
-const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+// Lecture d'une liste de parrains collée depuis Excel / un CSV.
+// Le format d'import est Nom, Prénom(s), Classe, Sexe ; les colonnes supplémentaires sont ignorées.
+const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const headerKey = (s) => norm(s).replace(/[^a-z0-9]/g, "");
 
-const HEADERS = {
-  nom: ["nom", "noms", "nom prenoms", "nom et prenoms", "nom complet", "prenom", "prenoms", "name", "parrain"],
-  contact: ["contact", "tel", "telephone", "numero", "whatsapp", "phone"],
-  chambre: ["chambre", "salle", "room", "logement"],
-  sexe: ["sexe", "genre", "sex", "h/f"],
-  classe: ["classe", "filiere", "classe/filiere", "class", "serie"],
+const HEADER_KEYS = {
+  nom: new Set(["nom", "noms", "lastname", "surname"]),
+  prenoms: new Set(["prenom", "prenoms", "firstname", "givenname"]),
+  classe: new Set(["classe", "filiere", "class", "serie"]),
+  sexe: new Set(["sexe", "genre", "sex", "hf"]),
 };
 
 function splitLine(line, sep) {
@@ -39,47 +40,40 @@ const toClasse = (v) => {
   return "";
 };
 
-// Renvoie { rows: [{ line, Nom_Prenoms, Contact, Chambre, sexe, classe, error }], columns: [...] }
+// Renvoie les champs utilisés par l'API ; Contact et Chambre restent vides et ne sont pas importés.
 export function parseParrains(raw) {
-  const lines = raw.split(/\r?\n/).filter((l) => l.trim());
+  const lines = String(raw || "").replace(/^\uFEFF/, "").split(/\r?\n/).filter((l) => l.trim());
   if (!lines.length) return { rows: [], columns: [] };
-  const sep = ["\t", ";", ","].find((s) => lines[0].includes(s)) || "\t";
+
+  const firstLine = lines[0];
+  const sep = ["\t", ";", ","].find((s) => firstLine.includes(s)) || "\t";
   const cells = lines.map((l) => splitLine(l, sep));
+  const mapped = cells[0].map((cell) => Object.keys(HEADER_KEYS).find((key) => HEADER_KEYS[key].has(headerKey(cell))) || null);
+  const hasHeader = mapped.includes("nom") && mapped.includes("classe") && mapped.includes("sexe");
+  const order = hasHeader ? mapped : ["nom", "prenoms", "classe", "sexe"];
+  const first = hasHeader ? 1 : 0;
 
-  let order = ["nom", "contact", "chambre", "sexe", "classe"];
-  let first = 0;
-  const mapped = cells[0].map((c) => Object.keys(HEADERS).find((k) => HEADERS[k].includes(norm(c))) || null);
-  if (mapped.includes("nom") && mapped.filter(Boolean).length >= 2) {
-    order = mapped;
-    first = 1;
-  } else {
-    // Sans en-tête : repérer sexe et classe par leur contenu, le reste suit l'ordre habituel.
-    const width = Math.max(...cells.map((r) => r.length));
-    const guess = Array(width).fill(null);
-    for (let c = 0; c < width; c++) {
-      const col = cells.map((r) => r[c] || "").filter(Boolean);
-      if (col.length && col.every((v) => toSexe(v))) guess[c] = "sexe";
-      else if (col.length && col.every((v) => toClasse(v))) guess[c] = "classe";
-    }
-    const rest = ["nom", "contact", "chambre"].filter((k) => !guess.includes(k));
-    for (let c = 0; c < width; c++) if (!guess[c]) guess[c] = rest.shift() || null;
-    order = guess;
-  }
-
-  const rows = cells.slice(first).map((r, i) => {
-    const get = (k) => (r[order.indexOf(k)] || "").trim();
+  const rows = cells.slice(first).map((cellsInRow, i) => {
+    const value = (key) => {
+      const index = order.indexOf(key);
+      return index < 0 ? "" : (cellsInRow[index] || "").trim();
+    };
+    const surname = value("nom");
+    const givenNames = value("prenoms");
+    const fullName = [surname, givenNames].filter(Boolean).join(" ");
     const row = {
       line: i + 1,
-      Nom_Prenoms: get("nom"),
-      Contact: get("contact"),
-      Chambre: get("chambre"),
-      sexe: toSexe(get("sexe")),
-      classe: toClasse(get("classe")),
+      Nom_Prenoms: fullName,
+      Contact: "",
+      Chambre: "",
+      sexe: toSexe(value("sexe")),
+      classe: toClasse(value("classe")),
     };
-    row.error = !row.Nom_Prenoms ? "nom manquant" : !row.sexe ? "sexe à corriger (H ou F)" : !row.classe ? "classe à corriger (Eco ou Math)" : "";
+    row.error = !fullName ? "nom ou prénom manquant" : !row.sexe ? "sexe à corriger (H/F ou M)" : !row.classe ? "classe à corriger (Eco ou Math)" : "";
     return row;
   });
-  return { rows, columns: order.filter(Boolean) };
+
+  return { rows, columns: ["nom", "prenoms", "classe", "sexe"] };
 }
 
 // Redimensionne une photo (côté le plus long : 800 px) et la renvoie en JPEG.
