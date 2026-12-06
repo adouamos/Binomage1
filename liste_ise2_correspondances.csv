@@ -1,34 +1,34 @@
-"Nom	Prénom(s)	Classe	Sexe"
-"ABOLY	Amoin Priscille	Eco	F"
-"ADOU	Yede Amos Samuel	Math	M"
-"ANASSOU	Carl Anael Josué	Math	M"
-"BAHI	Ezechiel Romuald	Math	M"
-"BARRO	Issa	Math	M"
-"BOHOUSSOU	Kouakou Miemo Elie	Math	M"
-"DAKOURI	Salomon Deluxer	Eco	M"
-"DIAKITE	Evan Souleymane Abdul Rachid	Math	M"
-"HIEN	Sié Mikael	Math	M"
-"KAKE	Melvina Aude Alexandra	Eco	F"
-"KIESSIDOU	Akoua Hermine Sephora	Math	F"
-"KOBON	Kobon Yann Samuel	Eco	M"
-"KOITA	Mohamed	Math	M"
-"KONAN	Ange Emmanuel	Eco	M"
-"KONAN	Abodje Jésus Carl Williams	Math	M"
-"KONE	Sogtienin Makani	Eco	F"
-"KOUADIO	Emmanuel Guy Junior	Math	M"
-"KOUADIO	Aka Kedesh Hochea Lemuel	Math	M"
-"KOUADIO	Gilles Amour Christ	Eco	M"
-"KOUAME	Baumauh Ashley	Eco	F"
-"KOUAME	Anne Lise Kimberley Slich	Eco	F"
-"KOUASSI	Yao Wilfried	Math	M"
-"N'GUESSAN	Moaye Marie-Eliel Oceane	Eco	F"
-"N'GUESSAN	Marshall N'defai Bérénice	Eco	F"
-"POTI	Foualou Grace Emmanuella	Eco	F"
-"SANOGO	Amara	Math	M"
-"SANOGO	Madongui	Math	F"
-"TAHE	Bloa Prince David	Math	M"
-"TRAORE	Ibrahim	Math	M"
-"TRAORE	Moussa Amadou	Math	M"
-"YAO	Kouadio Ange Rami	Eco	M"
-"YAO ARMSTRONG	Djewell Paul-Hans Samuel Selobodret	Eco	M"
-"YEO	Noulourou Leila Awa Yasmine	Math	F"
+Nom;PrÃ©nom;Classe;Sexe
+ABOLY;Amoin Priscille;Eco;F
+ADOU;Yede Amos Samuel;Math;H
+ANASSOU;Carl Anael JosuÃ©;Math;H
+BAHI;Ezechiel Romuald;Math;H
+BARRO;Issa;Math;H
+BOHOUSSOU;Kouakou Miemo Elie;Math;H
+DAKOURI;Salomon Deluxer;Eco;H
+DIAKITE;Evan Souleymane Abdul Rachid;Math;H
+HIEN;SiÃ© Mikael;Math;H
+KAKE;Melvina Aude Alexandra;Eco;F
+KIESSIDOU;Akoua Hermine Sephora;Math;F
+KOBON;Kobon Yann Samuel;Eco;H
+KOITA;Mohamed;Math;H
+KONAN;Ange Emmanuel;Eco;H
+KONAN;Abodje JÃ©sus Carl Williams;Math;H
+KONE;Sogtienin Makani;Eco;F
+KOUADIO;Emmanuel Guy Junior;Math;H
+KOUADIO;Aka Kedesh Hochea Lemuel;Math;H
+KOUADIO;Gilles Amour Christ;Eco;H
+KOUAME;Baumauh Ashley;Eco;F
+KOUAME;Anne Lise Kimberley Slich;Eco;F
+KOUASSI;Yao Wilfried;Math;H
+N'GUESSAN;Moaye Marie-Eliel Oceane;Eco;F
+N'GUESSAN;Marshall N'defai BÃ©rÃ©nice;Eco;F
+POTI;Foualou Grace Emmanuella;Eco;F
+SANOGO;Amara;Math;H
+SANOGO;Madongui;Math;F
+TAHE;Bloa Prince David;Math;H
+TRAORE;Ibrahim;Math;H
+TRAORE;Moussa Amadou;Math;H
+YAO;Kouadio Ange Rami;Eco;H
+YAO ARMSTRONG;Djewell Paul-Hans Samuel Selobodret;Eco;H
+YEO;Noulourou Leila Awa Yasmine;Math;F
